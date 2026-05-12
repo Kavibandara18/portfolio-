@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>kavindya bandara  | Business Analyst</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins + Inter for clean modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e1f5fe 100%);
+            color: #1e1e2a;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        /* container utility */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* reusable section style */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #eef2f5;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            margin-bottom: 56px;
+            letter-spacing: -0.5px;
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, #007bff, #28a745);
+            display: block;
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        /* buttons & links */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 6px 14px rgba(0, 123, 255, 0.25);
+        }
+        .btn i {
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background: linear-gradient(135deg, #0056b3, #004085);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(0, 123, 255, 0.35);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #007bff;
+            color: #007bff;
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: #007bff;
+            color: white;
+        }
+
+        /* header / navbar */
+        header {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 16px 0;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #007bff, #28a745);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2d2d3a;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #007bff;
+        }
+        .menu-icon {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #2d2d3a;
+        }
+
+        /* home section */
+        .home {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            padding: 40px 0;
+        }
+        .home-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .home-text {
+            flex: 1;
+        }
+        .home-text .greeting {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #007bff;
+            letter-spacing: 1px;
+        }
+        .home-text h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+            margin: 16px 0 8px;
+            line-height: 1.2;
+        }
+        .home-text .dynamic {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #3a3a4a;
+            margin-bottom: 20px;
+        }
+        .home-text p {
+            color: #5a5a6e;
+            max-width: 550px;
+            margin-bottom: 32px;
+            font-size: 1.05rem;
+        }
+        .home-image {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+        }
+        .avatar {
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(145deg, #e3f2fd, #ffffff);
+            border-radius: 42% 58% 70% 30% / 44% 36% 64% 56%;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7rem;
+            color: #007bff;
+            background: #f2f8ff;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* about */
+        .about-grid {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-text h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .about-text p {
+            color: #4a4a5e;
+            margin-bottom: 28px;
+        }
+
+        /* services cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .service-card {
+            background: white;
+            padding: 32px 24px;
+            border-radius: 28px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            transition: all 0.25s ease;
+            text-align: center;
+            border: 1px solid #f0eefb;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 22px 35px rgba(108, 99, 255, 0.1);
+        }
+        .service-icon {
+            font-size: 3rem;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+        .service-card p {
+            color: #5c5c70;
+            margin-bottom: 20px;
+        }
+        .read-link {
+            color: #007bff;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* testimonials */
+        .testimonial-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .testimonial-card {
+            background: white;
+            flex: 1;
+            min-width: 260px;
+            padding: 32px 28px;
+            border-radius: 32px;
+            background: #fcfaff;
+            border: 1px solid #ede9fe;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+            transition: 0.2s;
+        }
+        .testimonial-card i.fa-quote-left {
+            font-size: 2rem;
+            color: #28a745;
+            opacity: 0.6;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+        .testimonial-card p {
+            font-style: normal;
+            margin: 16px 0;
+            color: #3c3c4c;
+        }
+        .client-name {
+            font-weight: 700;
+            margin-top: 12px;
+            font-size: 1.1rem;
+            color: #1e1e2a;
+        }
+
+        /* footer */
+        footer {
+            background: #111217;
+            color: #cdcddf;
+            padding: 48px 0 32px;
+            text-align: center;
+        }
+        .footer-content p {
+            margin: 8px 0;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin: 24px 0 16px;
+        }
+        .social-links a {
+            color: #cdcddf;
+            font-size: 1.5rem;
+            transition: 0.2s;
+        }
+        .social-links a:hover {
+            color: #28a745;
+            transform: translateY(-3px);
+        }
+
+        /* responsive */
+        @media (max-width: 850px) {
+            .menu-icon {
+                display: block;
+            }
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                background: white;
+                width: 70%;
+                height: 100vh;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 70px;
+                gap: 40px;
+                transition: 0.3s;
+                box-shadow: 4px 0 24px rgba(0,0,0,0.05);
+                z-index: 99;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .home-text h1 {
+                font-size: 2.8rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .avatar {
+                width: 220px;
+                height: 220px;
+                font-size: 5rem;
+            }
+        }
+        @media (max-width: 700px) {
+            .home-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .home-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .btn {
+                margin-top: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container navbar">
+        <div class="logo">kavindya bandara </div>
+        <div class="menu-icon" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#services" class="nav-link">Services</a></li>
+            <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <!-- HOME section -->
+    <section id="home" class="home">
+        <div class="container home-content">
+            <div class="home-text">
+                <div class="greeting">Hello, Myself</div>
+                <h1>kavindya bandara
+                </h1>
+                <div class="dynamic">And I'm a <span id="typedRole">business analyst</span></div>
+                <p> Kavindya Bandara — a motivated Information Systems student with a Software Engineering background and a strong passion for Business Analysis, Quality Assurance, and Project Management. I love solving problems, improving processes, and making sure software works the way it should. Currently looking for an internship to apply my skills in manual testing, Agile workflows, and data-driven decision making.</p>
+                <a href="https://drive.google.com/uc?export=download&id=164KFFpOXTROYYkOR6Q07x4wAxMZy56" class="btn" id="downloadCvBtn" target="_blank"><i class="fas fa-download"></i> Download CV</a>
+            </div>
+            <div class="home-image">
+                <div class="avatar">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT section -->
+    <section id="about">
+        <div class="container about-grid">
+            <div class="about-text">
+                <h3>About Me</h3>
+                <h2 style="font-size: 1.9rem; margin-bottom: 12px;">I'm a Business Analyst</h2>
+                <p>I’m Kavindya Bandara, an undergraduate currently pursuing a BSC(Hons) in Information Technology for business with a background in Software Engineering. I’m passionate about ensuring software quality and delivering reliable, efficient solutions. I’m eager to gain hands-on experience as an intern in Quality Assurance (QA) and Business Analysis (BA), and I’m continuously learning industry-standard tools and Agile practices..</p>
+                
+                <a href="#" class="btn btn-outline" id="readMoreBtn">Read more <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="about-text" style="background: #f9f9ff; padding: 32px; border-radius: 28px;">
+                <h3 style="margin-top: 0;"><i class="fas fa-user-astronaut"></i> Quick info</h3>
+                <p><strong>💻 Experience:</strong> 3 months data analysis internship </p>
+                <p><strong>📍 Location:</strong> Srilanka / Remote/Hybrid</p>
+                <p><strong>📧 Email:</strong> kavindyabandra5@gmail.com</p>
+                <p><strong>🌐 Job:</strong> Available for BA internship </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">My Services</div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-search"></i></div>
+                    <h3>Business Analysis</h3>
+                    <p>Requirements gathering, business process improvement, stakeholder communication, user story writing, gap analysis, and functional testing support.</p>
+                    <a href="#" class="read-link">Read More <i class="fas fa-chevron-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-check-circle"></i></div>
+                    <h3>Quality Assurance</h3>
+                    <p>Comprehensive testing strategies, bug tracking, test case development, and ensuring software quality throughout the development lifecycle.</p>
+                    <p> Proficient in manual testing, JIRA, Scrum/Kanban, and test case development.</p>
+                    <a href="#" class="read-link">Read More <i class="fas fa-chevron-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-tasks"></i></div>
+                    <h3>Project Management</h3>
+                    <p>Familiar with Agile methodologies, project coordination, and ERP systems. Currently pursuing a Project Manager certification (IBM).</p>
+                    <a href="#" class="read-link">Read More <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS section -->
+
+<section id="testimonials">
+    <div class="container">
+        <div class="section-title">Testimonials</div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p>Kavindya is a detail-oriented and hardworking student. She did an excellent job analyzing HR data during her internship.</p>
+                <div class="client-name">⭐ — B.K.S. Priyalal<span style="font-weight:normal;"> / HR Executive, Jay Jay Lanka (PVT) Ltd</span></div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p>She has strong analytical skills and a great attitude for learning QA and BA processes.</p>
+                <div class="client-name">⭐ — R.D.H.D Jayarathne<span style="font-weight:normal;"> / Visiting Lecturer, University of NIBM</span></div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p>Kavindya communicates clearly, takes initiative, and delivers accurate results on every task.</p>
+                <div class="client-name">⭐ — M.A. Perera<span style="font-weight:normal;"> / Project Supervisor</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+```
+
+
+    <!-- CONTACT (simple extra section) -->
+    <section id="contact" style="border-bottom: none;">
+        <div class="container" style="text-align: center; max-width: 700px;">
+            <div class="section-title">Let's Connect</div>
+            <p style="margin-bottom: 32px; font-size: 1.1rem;">Have a project in mind? Feel free to reach out and I'll get back to you within 24h.</p>
+            <a href="mailto:kavindyaumayangani5@gmail.com" class="btn" style="background: linear-gradient(135deg, #28a745, #20c997);"><i class="fas fa-envelope"></i> kavindyaumayangani5@gmail.com</a>
+            <div style="margin-top: 40px;">
+                <p>Or find me on social media 👇</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-content">
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/kavindya-umayangani-bandara-869022274" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/Kavibandara18" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.facebook.com/kavindya.bandara.436434?mibextid=wwXIfr&mibextid=wwXIfr" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/k_a_v_i_bandara?igsh=MTE5cTU5cXVndXJvNA%3D%3D&utm_source=qr" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p>© 2025 Kavindya Bandara | Business Analyst Portfolio</p>
+        <p style="font-size: 0.85rem;">Built with <i class="fas fa-heart" style="color:#28a745;"></i> using modern HTML/CSS/JS</p>
+    </div>
+</footer>
+
+<!-- JAVASCRIPT for interactivity, active nav, typing effect, mobile menu -->
+<script>
+    (function() {
+        // ---- mobile menu toggle ----
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if(menuToggle && navLinks) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                const icon = menuToggle.querySelector('i');
+                if(navLinks.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        }
+
+        // close mobile menu when clicking on a nav link
+        const allNavItems = document.querySelectorAll('.nav-link');
+        allNavItems.forEach(link => {
+            link.addEventListener('click', (e) => {
+                if(navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    const icon = menuToggle?.querySelector('i');
+                    if(icon) {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+                // update active link highlight
+                allNavItems.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // highlight active nav on scroll (intersection observer)
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-link');
+        function setActiveOnScroll() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                const sectionBottom = sectionTop + section.offsetHeight;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionBottom) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                const href = item.getAttribute('href')?.substring(1);
+                if (href === current) {
+                    item.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', setActiveOnScroll);
+        window.addEventListener('load', setActiveOnScroll);
+
+        // ---- typing effect for dynamic role ----
+        const roles = ["Business Analyst", "Quality Assurance ", "JIRA/ClickUp Expert", "Agile Enthusiast", "Data-Driven Problem Solver"];
+        let roleIndex = 0
+        let charIndex = 0;
+        let isDeleting = false;
+        const typedSpan = document.getElementById('typedRole');
+        if(typedSpan) {
+            function typeEffect() {
+                const currentRole = roles[roleIndex];
+                if (isDeleting) {
+                    typedSpan.textContent = currentRole.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typedSpan.textContent = currentRole.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+                if (!isDeleting && charIndex === currentRole.length) {
+                    isDeleting = true;
+                    setTimeout(typeEffect, 2000);
+                    return;
+                }
+                if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    setTimeout(typeEffect, 300);
+                    return;
+                }
+                const speed = isDeleting ? 60 : 100;
+                setTimeout(typeEffect, speed);
+            }
+            setTimeout(typeEffect, 400);
+        }
+
+        // Download CV now links to actual Google Drive file
+
+        // Read more about me (simple info)
+        const readMoreBtn = document.getElementById('readMoreBtn');
+        if(readMoreBtn) {
+            readMoreBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert("✨ I am Kavindya Bandara, a Business Analyst student with a background in Software Engineering and experience in data analysis. I am eager to apply my QA, Agile, and process improvement skills in an internship role.");
+            });
+        }
+
+        // Optional: "Read More" on service cards simply provide gentle info
+        const readMoreLinks = document.querySelectorAll('.read-link');
+        readMoreLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert("📌 I provide business analysis, QA testing, and project coordination support. Reach out to discuss your goals and I’ll share how I can help deliver quality results.");
+            });
+        });
+
+        // smooth scroll for anchor links (ensuring native smooth behavior + offset)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === "#" || targetId === "" ) return;
+                const targetElem = document.querySelector(targetId);
+                if (targetElem) {
+                    e.preventDefault();
+                    const offset = 70;
+                    const elementPosition = targetElem.getBoundingClientRect().top + window.pageYOffset;
+                    window.scrollTo({
+                        top: elementPosition - offset,
+                        behavior: 'smooth'
+                    });
+                    // update active class manually
+                    const targetName = targetId.substring(1);
+                    navItems.forEach(item => {
+                        const hrefRaw = item.getAttribute('href')?.substring(1);
+                        if(hrefRaw === targetName) {
+                            item.classList.add('active');
+                        } else {
+                            item.classList.remove('active');
+                        }
+                    });
+                }
+            });
+        });
+    })();
+</script>
+</body>
+</html>
